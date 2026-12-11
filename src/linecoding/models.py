@@ -856,7 +856,10 @@ class SimulationConfig:
         pattern_mode = BitPatternMode(self.pattern_mode)
         bit_length = validate_bit_length(self.bit_length)
         seed = validate_seed(self.seed)
-        run_length = validate_run_length(self.run_length, bit_length)
+        if bit_source is BitSourceMode.GENERATOR and pattern_mode is BitPatternMode.LONG_RUNS:
+            run_length = validate_run_length(self.run_length, bit_length)
+        else:
+            run_length = validate_bit_length(self.run_length)
         scheme = parse_scheme(self.scheme)
         bit_rate = validate_positive_finite(
             self.bit_rate,

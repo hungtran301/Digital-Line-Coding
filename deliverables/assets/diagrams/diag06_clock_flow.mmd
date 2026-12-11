@@ -1,0 +1,9 @@
+flowchart TD
+    IN["EncodedSignal, ppm, phase, received (None | baseline.received_v)"] --> CHK["Kiểm tra 1 + ppm*1e-6 > 0, phase hữu hạn, received thực 1-D"]
+    CHK --> RAT["_exact_clock_sample_positions (fractions.Fraction): u_j = (p_a*j + p_b) / q"]
+    RAT --> MASK["valid_mask: 0 <= p_a*j + p_b < N*q; sample_indices = (p_a*j + p_b) // q"]
+    MASK --> SAMP["Lấy sampled_values_v[valid] = waveform_v[valid_idx] (ngoài miền = NaN)"]
+    SAMP --> QUANT["Lượng tử hóa searchsorted(midpoints, side='left') (hòa điểm chọn mức thấp hơn)"]
+    QUANT --> MIS["mismatch_mask: !isclose(decided, expected)"]
+    MASK --> SLIP["slip_mask: (valid_idx // sps) != j"]
+    MIS & SLIP --> OUT["ClockDesyncResult (valid/invalid, slips, mismatch_rate hoặc None)"]

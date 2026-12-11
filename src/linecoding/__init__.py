@@ -2,6 +2,15 @@
 
 from __future__ import annotations
 
+from linecoding.bitstream import generate_bits, pad_bits_right, parse_bits
+from linecoding.channel import simulate_baseline, simulate_clock
+from linecoding.encoders import (
+    available_schemes,
+    encode_levels,
+    is_scheme_available,
+    load_8b6t_codebook,
+    parse_8b6t_codebook_csv,
+)
 from linecoding.models import (
     ALLOWED_SAMPLES_PER_BIT,
     DEFAULT_AMPLITUDE_V,
@@ -28,8 +37,10 @@ from linecoding.models import (
     get_scheme_spec,
     parse_scheme,
 )
+from linecoding.spectrum import amplitude_spectrum, dc_metrics, periodogram
+from linecoding.waveform import build_waveform, encode
 
-__version__ = "0.1.0"
+__version__ = "1.0.0"
 
 __all__ = [
     "ALLOWED_SAMPLES_PER_BIT",
@@ -55,6 +66,21 @@ __all__ = [
     "SchemeSpec",
     "SimulationConfig",
     "__version__",
+    "amplitude_spectrum",
+    "available_schemes",
+    "build_waveform",
+    "dc_metrics",
+    "encode",
+    "encode_levels",
+    "generate_bits",
     "get_scheme_spec",
+    "is_scheme_available",
+    "load_8b6t_codebook",
+    "pad_bits_right",
+    "parse_8b6t_codebook_csv",
+    "parse_bits",
     "parse_scheme",
+    "periodogram",
+    "simulate_baseline",
+    "simulate_clock",
 ]

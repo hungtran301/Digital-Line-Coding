@@ -1,0 +1,13 @@
+flowchart LR
+    U["Người dùng / Sidebar Form"] -->|"Nhấn Áp dụng / Mô phỏng"| V{"Xác thực SimulationConfig & Bits"}
+    V -->|"Không hợp lệ"| ERR["Xóa active_bundle & prepared_csv; Hiển thị st.error"]
+    V -->|"Hợp lệ"| EXEC["execute_simulation(config)"]
+    EXEC --> ENC["encode(bits, scheme, Rb, A, SPB)"]
+    ENC --> FFT["amplitude_spectrum(signal)"]
+    ENC --> PSD["periodogram(signal, window)"]
+    ENC --> DC["dc_metrics(signal, threshold)"]
+    ENC --> BASE["simulate_baseline(signal, tau_over_tb)"]
+    BASE --> CLK["simulate_clock(signal, ppm, phase, received)"]
+    ENC --> CLK
+    FFT & PSD & DC & BASE & CLK --> BND["SimulationBundle -> st.session_state"]
+    BND --> TABS["Hiển thị Metrics & 5 Tabs Dashboard"]

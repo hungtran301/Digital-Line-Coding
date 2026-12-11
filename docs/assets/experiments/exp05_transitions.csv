@@ -1,0 +1,36 @@
+pattern,scheme,bit_length,n_levels,transitions_count,transitions_per_bit,max_constant_level_run,max_constant_duration_ms
+all_zeros,NRZ-L,256,256,0,0.0000,256,256.000
+all_zeros,NRZ-I,256,256,0,0.0000,256,256.000
+all_zeros,Manchester,256,512,511,1.9961,1,0.500
+all_zeros,Differential Manchester,256,512,511,1.9961,1,0.500
+all_zeros,2B1Q,256,128,0,0.0000,128,256.000
+all_zeros,8B6T,256,192,159,0.6211,2,2.667
+all_zeros,MLT-3,256,256,0,0.0000,256,256.000
+all_ones,NRZ-L,256,256,0,0.0000,256,256.000
+all_ones,NRZ-I,256,256,255,0.9961,1,1.000
+all_ones,Manchester,256,512,511,1.9961,1,0.500
+all_ones,Differential Manchester,256,512,256,1.0000,2,1.000
+all_ones,2B1Q,256,128,0,0.0000,128,256.000
+all_ones,8B6T,256,192,159,0.6211,2,2.667
+all_ones,MLT-3,256,256,255,0.9961,1,1.000
+long_runs_L16,NRZ-L,256,256,15,0.0586,16,16.000
+long_runs_L16,NRZ-I,256,256,128,0.5000,17,17.000
+long_runs_L16,Manchester,256,512,496,1.9375,2,1.000
+long_runs_L16,Differential Manchester,256,512,383,1.4961,2,1.000
+long_runs_L16,2B1Q,256,128,15,0.0586,8,16.000
+long_runs_L16,8B6T,256,192,159,0.6211,2,2.667
+long_runs_L16,MLT-3,256,256,128,0.5000,17,17.000
+alternating,NRZ-L,256,256,255,0.9961,1,1.000
+alternating,NRZ-I,256,256,128,0.5000,2,2.000
+alternating,Manchester,256,512,256,1.0000,2,1.000
+alternating,Differential Manchester,256,512,383,1.4961,2,1.000
+alternating,2B1Q,256,128,0,0.0000,128,256.000
+alternating,8B6T,256,192,96,0.3750,4,5.333
+alternating,MLT-3,256,256,128,0.5000,2,2.000
+random_s42,NRZ-L,256,256,112,0.4375,11,11.000
+random_s42,NRZ-I,256,256,132,0.5156,12,12.000
+random_s42,Manchester,256,512,399,1.5586,2,1.000
+random_s42,Differential Manchester,256,512,379,1.4805,2,1.000
+random_s42,2B1Q,256,128,86,0.3359,5,10.000
+random_s42,8B6T,256,192,137,0.5352,5,6.667
+random_s42,MLT-3,256,256,132,0.5156,12,12.000

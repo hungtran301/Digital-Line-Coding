@@ -1,0 +1,9 @@
+flowchart LR
+    X["EncodedSignal x[0..N-1], Rb, Fs, tau_over_tb"] --> PARAM["Tb = 1/Rb; tau = (tau/Tb)*Tb; alpha = exp(-1/(Fs*tau)); beta = -expm1(-1/(Fs*tau))"]
+    PARAM --> EN{"enabled?"}
+    EN -->|"False"| DIS["b = zeros(N); y = copy(x)"]
+    EN -->|"True"| SCAN{"N <= 256?"}
+    SCAN -->|"Có"| SEQ["Truy hồi trực tiếp b[n] = alpha*b[n-1] + beta*x[n]"]
+    SCAN -->|"Không"| BLK["Quét song song theo khối 256 mẫu + lan truyền carry giữa các khối O(N)"]
+    SEQ & BLK --> SUB["y[n] = x[n] - b[n]"]
+    SUB & DIS --> RES["BaselineResult (read-only)"]

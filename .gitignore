@@ -1,5 +1,6 @@
 # Virtual environments
 .venv/
+.venv-docs/
 venv/
 env/
 ENV/
@@ -20,6 +21,7 @@ htmlcov/
 # Packaging and generated build artifacts
 build/
 dist/
+release/
 *.egg-info/
 .eggs/
 *.whl
@@ -31,9 +33,31 @@ dist/
 .streamlit/secrets.toml
 *.pem
 *.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+.netrc
+_netrc
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+*.swo
+*.log
+
+# Academic Office documents
+*.docx
+*.pptx
+~$*
 
 # OS and editor metadata
 .DS_Store
 Thumbs.db
 .idea/
 .vscode/
+
+# Third-party standard lookup table excluded from GitHub publication
+# (unresolved IEEE Std 802.3 redistribution authorization; preserved locally)
+src/linecoding/data/codebook_8b6t.csv

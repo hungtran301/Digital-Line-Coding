@@ -1,0 +1,8 @@
+flowchart LR
+    SIG["EncodedSignal / samples (real 1-D, finite), Fs"] --> EXT["_extract_samples_and_fs"]
+    EXT --> F1["amplitude_spectrum: rfft(x), c[k]"]
+    F1 --> A1["amp_v = c * |X| / N (V)"]
+    EXT --> WIN["_build_window('boxcar' | 'hann' | custom real)"]
+    WIN --> F2["periodogram: rfft(x * w), U_w = sum(w^2)"]
+    F2 --> P1["psd = c * |Xw|^2 / (Fs * U_w) (V^2/Hz, bảo toàn DC)"]
+    EXT --> DC1["dc_metrics (không cửa sổ): mean_v, P_dc, P_tot, dc_fraction > threshold"]

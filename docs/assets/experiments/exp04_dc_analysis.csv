@@ -1,0 +1,29 @@
+pattern,scheme,bit_length,mean_v,dc_power_v2,total_power_v2,dc_fraction_pct,has_dc
+all_zeros,NRZ-L,256,-1.000000,1.000000,1.000000,100.0000,True
+all_zeros,NRZ-I,256,-1.000000,1.000000,1.000000,100.0000,True
+all_zeros,Manchester,256,+0.000000,0.000000,1.000000,0.0000,False
+all_zeros,Differential Manchester,256,+0.000000,0.000000,1.000000,0.0000,False
+all_zeros,2B1Q,256,-3.000000,9.000000,9.000000,100.0000,True
+all_zeros,8B6T,256,+0.000000,0.000000,0.666667,0.0000,False
+all_zeros,MLT-3,256,+0.000000,0.000000,0.000000,0.0000,False
+all_ones,NRZ-L,256,+1.000000,1.000000,1.000000,100.0000,True
+all_ones,NRZ-I,256,+0.000000,0.000000,1.000000,0.0000,False
+all_ones,Manchester,256,+0.000000,0.000000,1.000000,0.0000,False
+all_ones,Differential Manchester,256,+0.000000,0.000000,1.000000,0.0000,False
+all_ones,2B1Q,256,+1.000000,1.000000,1.000000,100.0000,True
+all_ones,8B6T,256,+0.000000,0.000000,0.500000,0.0000,False
+all_ones,MLT-3,256,+0.000000,0.000000,0.500000,0.0000,False
+alternating,NRZ-L,256,+0.000000,0.000000,1.000000,0.0000,False
+alternating,NRZ-I,256,+0.000000,0.000000,1.000000,0.0000,False
+alternating,Manchester,256,+0.000000,0.000000,1.000000,0.0000,False
+alternating,Differential Manchester,256,+0.000000,0.000000,1.000000,0.0000,False
+alternating,2B1Q,256,-1.000000,1.000000,1.000000,100.0000,True
+alternating,8B6T,256,+0.000000,0.000000,0.833333,0.0000,False
+alternating,MLT-3,256,+0.000000,0.000000,0.500000,0.0000,False
+random_s42,NRZ-L,256,+0.039062,0.001526,1.000000,0.1526,False
+random_s42,NRZ-I,256,+0.039062,0.001526,1.000000,0.1526,False
+random_s42,Manchester,256,+0.000000,0.000000,1.000000,0.0000,False
+random_s42,Differential Manchester,256,+0.000000,0.000000,1.000000,0.0000,False
+random_s42,2B1Q,256,-0.140625,0.019775,4.687500,0.4219,False
+random_s42,8B6T,256,+0.000000,0.000000,0.645833,0.0000,False
+random_s42,MLT-3,256,+0.027344,0.000748,0.519531,0.1439,False

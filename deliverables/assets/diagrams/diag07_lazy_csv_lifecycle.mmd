@@ -1,0 +1,6 @@
+stateDiagram-v2
+    [*] --> Empty: Khởi động phiên (prepared_csv_bytes = None)
+    Empty --> Prepared: Người dùng nhấn "Chuẩn bị tệp CSV" -> gọi signal_to_csv_bytes()
+    Prepared --> Prepared: Rerun Streamlit với cùng SimulationConfig (tái sử dụng buffer, 0 lần gọi lại)
+    Prepared --> Empty: Thay đổi SimulationConfig và nhấn "Áp dụng / Mô phỏng"
+    Prepared --> Empty: Gửi cấu hình không hợp lệ (xóa cả active_bundle và prepared_csv_bytes)

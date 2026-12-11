@@ -45,7 +45,7 @@ from linecoding.models import (
 
 
 def test_package_metadata_and_headless_matplotlib_backend() -> None:
-    assert linecoding.__version__ == "0.1.0"
+    assert linecoding.__version__ == "1.0.0"
     assert matplotlib.get_backend().lower() == "agg"
 
 
@@ -282,6 +282,20 @@ def test_simulation_config_defaults_and_bounds() -> None:
     assert cfg.samples_per_bit == DEFAULT_SAMPLES_PER_BIT
     assert cfg.psd_window is PsdWindow.BOXCAR
     assert cfg.clock_source is ClockSource.IDEAL
+
+    short_random_cfg = SimulationConfig(
+        bit_source=BitSourceMode.GENERATOR,
+        pattern_mode=BitPatternMode.RANDOM,
+        bit_length=4,
+    )
+    assert short_random_cfg.bit_length == 4
+    with pytest.raises(ValueError):
+        SimulationConfig(
+            bit_source=BitSourceMode.GENERATOR,
+            pattern_mode=BitPatternMode.LONG_RUNS,
+            bit_length=4,
+            run_length=8,
+        )
 
     with pytest.raises(ValueError):
         SimulationConfig(bit_rate=5.0)

@@ -1,0 +1,17 @@
+scheme,pattern,source,ppm,phase_ts,n_levels,valid_count,invalid_count,slip_count,mismatch_count,mismatch_rate_pct,first_sample_ms,last_sample_ms
+NRZ-L,alternating_128,ideal,+0,+0,128,128,0,0,0,0.00,0.5000,127.5000
+NRZ-L,alternating_128,ideal,+10000,+0,128,128,0,77,77,60.16,0.4950,126.2376
+NRZ-L,alternating_128,ideal,-10000,+0,128,127,1,78,78,61.42,0.5051,128.7879
+NRZ-L,alternating_128,ideal,+30000,+0,128,128,0,111,69,53.91,0.4854,123.7864
+NRZ-L,alternating_128,ideal,-30000,+0,128,124,4,108,64,51.61,0.5155,131.4433
+NRZ-L,alternating_128,ideal,+0,+0.25,128,128,0,0,0,0.00,0.7500,127.7500
+NRZ-L,alternating_128,ideal,+0,-0.25,128,128,0,0,0,0.00,0.2500,127.2500
+NRZ-L,alternating_128,ideal,+10000,+0.25,128,128,0,52,52,40.62,0.7450,126.4876
+NRZ-L,all_ones_128,ideal,+30000,+0,128,128,0,111,0,0.00,0.4854,123.7864
+NRZ-L,all_ones_128,ideal,-30000,+0,128,124,4,108,0,0.00,0.5155,131.4433
+Manchester,random_128,ideal,+0,+0,256,256,0,0,0,0.00,0.2500,127.7500
+Manchester,random_128,ideal,+10000,+0,256,256,0,205,112,43.75,0.2475,126.4851
+2B1Q,random_128,ideal,+10000,+0,64,64,0,13,8,12.50,0.9901,125.7426
+8B6T,random_128,ideal,+10000,+0,96,96,0,45,37,38.54,0.6601,126.0726
+NRZ-L,long_runs_64,baseline_tau8,+0,+0,64,64,0,0,0,0.00,0.5000,63.5000
+NRZ-L,long_runs_64,baseline_tau8,+10000,+0,64,64,0,13,0,0.00,0.4950,62.8713

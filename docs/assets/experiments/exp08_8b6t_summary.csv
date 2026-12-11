@@ -1,0 +1,9 @@
+case,detail,pad_count,n_levels,dc_mean_v,dc_fraction_pct,disparity_bounds
+codebook_stats,"256 entries: 134 weight-0, 122 weight-+1; SHA256=1b757bb618cc345e167286cde3b07a10977b96ce1afeb6ed44c9ce32089992b7",0,1536,0.000000,0.0000,"canonical in {0,+1}"
+byte_0x00_canonical,"[1, -1, 0, 0, 1, -1]",0,6,+0.000000,0.0000,sum=0
+byte_0x40_canonical,"[1, 0, 1, 0, 0, -1]",0,6,+0.166667,5.5556,sum=1
+byte_0x80_canonical,"[1, -1, 1, 0, 0, -1]",0,6,+0.000000,0.0000,sum=0
+byte_0xFF_canonical,"[1, 0, -1, 1, 0, 0]",0,6,+0.166667,5.5556,sum=1
+4x_0x40_polarity_inversion,4 repeated 0x40 octets -> alternating +1 / -1 polarity,0,24,+0.000000,0.0000,"D in {0, 1}, end D=0"
+9bit_padding_101100101,"padded to 16 bits (0xB2, 0x80) with +7 zeros",7,12,+0.000000,0.0000,end sum=0
+random_4096bits_seed42,"512 octets; intra-symbol RDS in [-2, 3]",0,3072,+0.000000,0.00000,"block D in [0, 1]"

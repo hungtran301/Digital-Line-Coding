@@ -1,0 +1,19 @@
+flowchart TD
+    APP["app.py (Streamlit Entry Point)"] --> UI["src/linecoding/ui.py (Dashboard & Orchestration)"]
+    UI --> MOD["src/linecoding/models.py (Dataclasses, Enums, Validators)"]
+    UI --> BIT["src/linecoding/bitstream.py (Parser, Seeded Generator, Padding)"]
+    UI --> WAV["src/linecoding/waveform.py (encode, build_waveform)"]
+    UI --> SPEC["src/linecoding/spectrum.py (FFT, PSD, DC Metrics)"]
+    UI --> CHN["src/linecoding/channel.py (RC Baseline, Open-Loop Clock)"]
+    UI --> PLT["src/linecoding/plots.py (Pure Matplotlib Figure Factories)"]
+
+    WAV --> ENC["src/linecoding/encoders.py (7 Encoders & Registry)"]
+    WAV --> BIT
+    WAV --> MOD
+    ENC --> BIT
+    ENC --> MOD
+    ENC --> DATA["src/linecoding/data/codebook_8b6t.csv (IEEE 802.3 Annex 23A)"]
+    BIT --> MOD
+    SPEC --> MOD
+    CHN --> MOD
+    PLT --> MOD

@@ -1,0 +1,11 @@
+flowchart TD
+    IN["bits (uint8, 1..4096), scheme, Rb, A, SPB, pad_to_bits"] --> VAL["Kiểm tra scheme, Rb, A, SPB, pad_to_bits % group_bits == 0"]
+    VAL --> PAD["pad_bits_right(bits, target_multiple) -> padded_bits, pad_count"]
+    PAD --> BUD["validate_sample_budget(len(padded_bits), SPB) <= 600000"]
+    BUD --> REG["Tra cứu ENCODER_REGISTRY[scheme]"]
+    REG -->|"NRZ-L / NRZ-I / MLT-3"| L1["levels_v (1 mức/bit, sps = SPB)"]
+    REG -->|"Manchester / Diff Manchester"| L2["levels_v (2 chip/bit, sps = SPB/2)"]
+    REG -->|"2B1Q"| L3["levels_v (1 symbol/2 bit, sps = 2*SPB)"]
+    REG -->|"8B6T"| L4["load_8b6t_codebook() + Running Disparity D in {0,1} (6 trit/8 bit, sps = 4*SPB/3)"]
+    L1 & L2 & L3 & L4 --> REP["samples_v = np.repeat(levels_v, sps); time_s = arange(N) / Fs"]
+    REP --> OUT["EncodedSignal (read-only)"]

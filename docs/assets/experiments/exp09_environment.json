@@ -1,0 +1,21 @@
+{
+  "os": "Windows-11-10.0.22000-SP0",
+  "machine": "AMD64",
+  "processor": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+  "python_version": "3.12.10",
+  "packages": {
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2",
+    "pandas": "2.3.3",
+    "streamlit": "1.68.0",
+    "scipy": "1.18.1",
+    "pytest": "9.2.0",
+    "ruff": "0.17.6"
+  },
+  "common_config": {
+    "bit_rate_bps": 1000.0,
+    "amplitude_v": 1.0,
+    "samples_per_bit": 60,
+    "seed": 42
+  }
+}
